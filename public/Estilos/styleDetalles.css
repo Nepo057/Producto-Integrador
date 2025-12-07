@@ -1,0 +1,439 @@
+/* ================================================= */
+/* 🚀 ESTRUCTURA BASE (Sticky Footer y Nav Fija) */
+/* ================================================= */
+
+body {
+    margin: 0;
+    background-color: black;
+    /* CAMBIO CLAVE 1: Elimina el desplazamiento horizontal */
+    overflow-x: hidden; 
+    min-width: 100vw;
+    /* CONFIGURACIÓN FLEXBOX PARA STICKY FOOTER */
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; /* Asegura la altura mínima */
+    height: auto; 
+    position: relative;
+    font-family: sans-serif; 
+}
+
+/* Contenido Principal (main) - Debe crecer para empujar al footer */
+.contenido {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Ancho del contenido principal */ /* Ancho máximo para pantallas grandes */
+    margin: 0 auto; /* Centra el contenido */
+    flex-grow: 1; /* Ocupa el espacio vertical sobrante */
+    padding-top: 0; 
+    padding-bottom: 0;
+}
+
+/* 🧭 NAVEGACIÓN FIJA */
+.Navegacion{
+    background-color: #222;
+    margin-top: 0;
+    min-width: 100%;
+    min-height: 40px;
+    height: 50px;
+    padding: 10px;
+    position: fixed;
+    z-index: 10000;
+}
+
+.lista__Navegacion{
+    margin: 0;
+    display: flex;
+    flex-direction: row; 
+    list-style: none;
+    padding: 0px;
+    align-items: center;
+    position: relative;
+    font-family: sans-serif;
+}
+
+.Elemento1__Navegacion{
+    height: 50px;
+    max-height: 500px;
+    margin-left: 40px;
+}
+
+.Elemento2__Navegacion{
+    position: absolute;
+    color: white;
+    width: 10%;
+    height: 100%;
+    right: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Elemento3__Navegacion{
+    position: absolute;
+    color: white;
+    width: 10%;
+    height: 100%;
+    right: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Elemento4__Navegacion{
+    left: 61%;
+    position: absolute;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+/* ⚓ FOOTER STICKY */
+footer {
+    color: white;
+    background-color: #111;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99;
+}
+
+/* ================================================= */
+/* 🖼️ ESTILOS DE SECCIONES (FLOW layout) */
+/* ================================================= */
+
+section {
+    position: relative;
+    /* Cada sección ocupa toda la altura de la ventana */
+    height: 100vh; 
+    width: 100vw; /* Asegura que la sección ocupe todo el ancho */ /* Truco para centrar la sección que es 100vw */
+    margin-bottom: 0; /* No necesitamos margen si son de 100vh */
+}
+
+/* Fondo (imágenes de casino) */
+main img {
+    opacity: 0.1;
+    /* La imagen cubre el 100% del contenedor (que es 100vh) */
+    width: 100%; 
+    height: 100%; /* Ahora es 100% de la sección (100vh) */
+    object-fit: cover;
+    /* Para que la imagen ocupe todo el espacio de la sección sin dejar espacios */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Fondo */
+}
+
+/* Reajustamos la primera sección (la de la NAV) */
+section:nth-child(1) {
+    padding-top: 70px; /* Desplaza el contenido debajo de la NAV fija */
+}
+
+/* --- SECCIÓN 1: FALTAN (FECHA) --- */
+
+section:nth-child(1) {
+    text-align: center;
+}
+
+.faltan, .tiempo, .fecha {
+    position: absolute; 
+    color: white;
+    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; /* Para que el texto esté encima del fondo */
+}
+
+
+.faltan {
+    top: 10%;
+    font-size: 2.5rem;
+}
+
+.tiempo {
+    top: 25%;
+    font-size: 3.5rem;
+    letter-spacing: 20px;
+    padding-bottom: 15px;
+    border-bottom: 5px solid white;
+    width: 100%;
+    max-width: 800px;
+}
+
+.fecha {
+    top: 55%;
+    font-size: 2rem;
+    padding: 0 20px;
+}
+
+/* --- SECCIÓN 2: UBICACIÓN (MAPA) --- */
+
+section:nth-child(2) {
+    text-align: center;
+}
+
+.ubicacion {
+    position: absolute;
+    color: white;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5rem;
+    z-index: 2;
+}
+
+.mapa {
+    position: relative; 
+    top: 0;
+    left: 0;
+    margin: 150px auto 20px auto; 
+    width: 80%;
+    max-width: 800px;
+    border: 4px solid yellow;
+    z-index: 2;
+}
+.mapa iframe {
+    width: 100%;
+    height: 400px;
+    display: block;
+}
+
+.direccion {
+    position: relative; 
+    top: 0;
+    left: 0;
+    color: white;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    z-index: 2;
+}
+
+/* --- SECCIÓN 3: CÓDIGO DE VESTIMENTA (GRID) --- */
+
+.seccion3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px 50px;
+    align-content: center; 
+    text-align: center;
+    padding: 50px;
+}
+
+/* Elementos principales del código de vestimenta */
+.codigo {
+    grid-column: 1 / 3; 
+    position: relative;
+    top: 0;
+    left: 0;
+    font-size: 3rem;
+    color: white;
+    border-bottom: 6px solid white;
+    padding-bottom: 30px;
+    margin-bottom: 40px;
+    z-index: 2;
+}
+
+.hombres, .mujeres {
+    position: relative;
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 20px;
+    z-index: 2;
+}
+
+.vhombres, .vmujeres {
+    position: relative;
+    top: 0;
+    left: 0;
+    height: 250px;
+    width: auto;
+    object-fit: contain;
+    opacity: 1 !important;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.vhombres {
+    grid-column: 1 / 2;
+}
+
+.vmujeres {
+    grid-column: 2 / 3;
+}
+
+.hombres {
+    grid-column: 1 / 2;
+    grid-row: 2;
+}
+.mujeres {
+    grid-column: 2 / 3;
+    grid-row: 2;
+}
+
+.palo {
+    display: none; 
+}
+
+
+/* --- SECCIÓN 4: ITINERARIO --- */
+
+section:nth-child(4) {
+    text-align: center;
+}
+
+.itinerario {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    color: white;
+    border-bottom: 3px solid white;
+    padding-bottom: 6px;
+    z-index: 2;
+}
+
+.lista-itinerario {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: white;
+    font-size: 2.5rem;
+    text-align: left; 
+    z-index: 2;
+}
+
+.lista-itinerario li {
+    margin: 15px 0;
+}
+
+/* ================================================= */
+/* 📱 MEDIA QUERIES (Móvil) */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    
+    body{
+        min-width: 100% !important;
+        overflow-x: hidden;
+    }
+
+    footer{
+        min-width: 115%;
+    }
+    /* CORRECCIÓN 1: Asegurar que el contenido use todo el ancho visible */
+    .contenido {
+        /* Fuerza a que el contenido ocupe el 100% de la ventana, solucionando el problema del 100vw */
+        width: 100%; 
+        max-width: 100%;/* Es crucial eliminar los margenes automáticos y padding que reducen el ancho */
+        margin: 0; 
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    /* NAV: Ocultar los enlaces en móvil */
+    .Elemento2__Navegacion, .Elemento3__Navegacion {
+        display: none;
+    }
+    .lista__Navegacion {
+        justify-content: center; 
+    }
+
+    /* SECCIÓN 1: FECHA */
+    .faltan {
+        font-size: 1.5rem;
+        top: 5%;
+    }
+    .tiempo {
+        font-size: 3rem;
+        letter-spacing: 10px;
+        top: 20%;
+        width: 90%;
+    }
+    .fecha {
+        font-size: 2.5rem;
+        top: 50%;
+    }
+    
+    /* SECCIÓN 2: MAPA */
+    .ubicacion {
+        font-size: 2.5rem;
+        top: 5%;
+    }
+    .mapa {
+        margin-top: 180px;
+        width: 90%; 
+    }
+    .mapa iframe {
+        height: 250px;
+    }
+    .direccion {
+        margin-top: 50px; /* Reducido para mejor vista en móvil */
+        font-size: 1.5rem; /* Ajustado para mejor legibilidad */
+    }
+
+    .imagen1, .imagen2, .imagen4{
+        min-width: 115%;
+    }
+
+    /* SECCIÓN 3: VESTIMENTA (Apilamos las columnas en móvil) */
+    .seccion3 {
+        grid-template-columns: 1fr; 
+        gap: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px; 
+    }
+    .codigo {
+        grid-column: 1 / 2; 
+        font-size: 2rem;
+        padding-bottom: 15px;
+    }
+
+    /* CORRECCIÓN 2: Arreglar textos encimados en Seccion 3 */
+    /* Damos más control a los elementos para que no se superpongan */
+    .hombres, .mujeres {
+        grid-column: 1 / 2;
+        font-size: 1.5rem;
+        margin-top: 10px;    /* Margen adicional para separación */
+        margin-bottom: 10px;
+        /* Aseguramos que ocupen su propio espacio */
+        grid-row: auto; 
+    }
+    
+    /* Reasignamos el orden para que todo quede apilado */
+    .codigo { grid-row: 1; }
+    .hombres { grid-row: 2; }
+    .vhombres { grid-row: 3; }
+    .mujeres { grid-row: 4; }
+    .vmujeres { grid-row: 5; }
+
+    
+    .vhombres, .vmujeres {
+        height: 300px; 
+        width: 100%; /* Permitimos que la imagen use el 100% de la columna (que es todo el ancho) */
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+    /* SECCIÓN 4: ITINERARIO */
+    .itinerario {
+        font-size:3rem;
+        top: 5%;
+    }
+    .lista-itinerario {
+        font-size: 2.3rem;
+        top: 20%;
+        /* Ajustamos el ancho para que el texto largo quepa */
+        width: 90%;
+        left: 60%;
+    }
+}

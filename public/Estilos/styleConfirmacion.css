@@ -1,0 +1,268 @@
+  body{
+      margin: 0;
+      background-color: #111;
+      max-width: 100vw !important;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+  }
+
+  .Navegacion{
+    background-color: #222;
+    margin-top: 0;
+    min-width: 100%;
+    min-height: 40px;
+    height: 50px;
+    padding: 10px;
+    position: fixed;
+    z-index: 10000;
+}
+
+.lista__Navegacion{
+    margin: 0;
+    display: flex;
+    flex-direction: row; 
+    list-style: none;
+    padding: 0px;
+    align-items: center;
+    position: relative;
+    font-family: sans-serif;
+}
+
+.Elemento1__Navegacion{
+    height: 50px;
+    max-height: 500px;
+    margin-left: 40px;
+}
+
+.Elemento2__Navegacion{
+    position: absolute;
+    color: white;
+    width: 10%;
+    height: 100%;
+    right: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Elemento3__Navegacion{
+    position: absolute;
+    color: white;
+    width: 10%;
+    height: 100%;
+    right: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Elemento4__Navegacion{
+    left: 61%;
+    position: absolute;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+  .contenido{
+      margin-top: 50px;
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: start;
+  }
+
+  /* Título fuera del formulario */
+  .titulo-asistencia{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-style: italic;
+    color: white;
+    margin-top: 120px;
+    margin-bottom: 20px;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .titulo-asistencia span{
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, transparent, white, transparent);
+  }
+
+  /* Caja del formulario */
+  .formulario-asistencia{
+    background-color: #1c1c1c;
+    color: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 500px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Campos con legend */
+  .formulario-asistencia fieldset{
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 20px;
+    background-color: #2a2a2a;
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+  }
+
+  .formulario-asistencia legend{
+    font-size: 0.9rem;
+    color: #bbb;
+    padding: 0 8px;
+    font-style: italic;
+  }
+
+  /* Inputs */
+  .formulario-asistencia input,
+  .formulario-asistencia textarea{
+    width: 95%;
+    background-color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 1rem;
+    color: white;
+    font-family: sans-serif;
+    margin-top: 8px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
+  }
+
+  .formulario-asistencia textarea{
+    resize: none;
+    height: 20px;
+  }
+
+  .formulario-asistencia input::placeholder,
+  .formulario-asistencia textarea::placeholder{
+    color: #666;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+  #confirmacion {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: 2px solid #333;
+    background-color: #111;
+    cursor: pointer;
+    color: #fff;
+}
+
+
+  /* Botón */
+  .formulario-asistencia button{
+    background: linear-gradient(145deg, #222, #444);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    padding: 14px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    transition: all 0.3s ease;
+  }
+
+  #modificar{
+    background: linear-gradient(145deg, #222, #444);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    padding: 14px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    transition: all 0.3s ease;
+  }
+
+  #modificar:hover{
+    background: linear-gradient(145deg, #333, #555);
+    transform: translateY(-2px);
+  }
+
+
+  .formulario-asistencia button:hover{
+    background: linear-gradient(145deg, #333, #555);
+    transform: translateY(-2px);
+  }
+
+  footer{
+      margin-top: 100px;
+      color: white;
+      background-color: black;
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  main.contenido{
+    flex: 1;
+  }
+
+/* Para tablets <= 992px */
+@media (max-width: 992px) {
+    .formulario-asistencia {
+        width: 70%; /* se hace más flexible */
+        padding: 30px 20px;
+    }
+
+    .titulo-asistencia {
+        font-size: 1.5rem;
+        margin-top: 100px;
+        margin-bottom: 15px;
+    }
+
+    .Navegacion {
+        height: 60px;
+    }
+}
+
+/* Para móviles <= 576px */
+@media (max-width: 576px) {
+    .formulario-asistencia {
+        width: 90%; /* casi toda la pantalla */
+        padding: 20px 15px;
+    }
+
+    .titulo-asistencia {
+        font-size: 1.2rem;
+        margin-top: 80px;
+    }
+
+    .formulario-asistencia input,
+    .formulario-asistencia textarea {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .formulario-asistencia button {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .Navegacion {
+        height: 50px;
+    }
+}

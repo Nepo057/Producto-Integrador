@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmacion</title>
+    <link rel="stylesheet" href="Estilos/styleConfirmacion.css">
+    <link rel="icon" href="logo.png">
+</head>
+<body>
+    <nav class="Navegacion">
+      <ul class="lista__Navegacion">
+        <li class="Elementos__Navegacion">
+            <img src="Imagenes/logo.png" alt="logo" class="Elemento1__Navegacion" />
+        </li>
+        <li class="Elemento2__Navegacion">
+            <a href="inicio.html">INICIO</a>
+        </li>
+        <li class="Elemento3__Navegacion">
+            <a href="Detalles.html">DETALLES</a>
+        </li>
+        <li class="Elemento4__Navegacion">
+            <a href="Confirmacion.html">CONFIRMACIÓN</a>
+        </li>
+        <li class="Elemento5__Navegacion">
+            <a href="login.html">LOGOUT</a>
+        </li>
+    </ul>
+    </nav>
+    <main class="contenido">
+        <h2 class="titulo-asistencia"><span></span>ASISTENCIA<span></span></h2>
+
+<section class="formulario-asistencia" id="form">
+    <form>
+    <fieldset>
+      <legend>¿Vas a asistir?</legend>
+        <select id="confirmacion" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="SI">Sí</option>
+          <option value="NO">No</option>
+    </select>
+    </fieldset>
+
+    <fieldset>
+        <legend>Escribe tu nombre</legend>
+        <input type="text" id="nombre" placeholder="INVITADO" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>Escribe el nombre del acompañante 1</legend>
+        <textarea id="acompanantes" placeholder="ACOMPAÑANTE 1"></textarea>
+    </fieldset>
+
+    <fieldset>
+        <legend>Escribe el nombre del acompañante 2</legend>
+        <textarea id="acompanantes2" placeholder="ACOMPAÑANTE 2"></textarea>
+    </fieldset>
+
+    <button id="btn">Enviar</button>
+    </form>
+</section>
+
+    </main>
+     <footer class="bg-black text-white text-center py-3">
+     Nestor Glez. © 2025
+</footer>
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const idCuenta = Number(localStorage.getItem("idCuenta"));
+  const usuario  = localStorage.getItem("usuario");
+
+
+  const form = document.getElementById("form");
+  const titulo = document.querySelector("h2");
+  const confirmacion = document.getElementById("confirmacion");
+  const nombre = document.getElementById("nombre");
+  const acompanantes = document.getElementById("acompanantes");
+  const acompanantes2 = document.getElementById("acompanantes2");
+  const boton = document.getElementById("btn");
+  const main = document.querySelector("main");
+
+  // ========== 1. VERIFICAR SI YA CONFIRMÓ ==========
+  fetch("/verificarConfirmacion", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ idCuenta })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.respuesta === "EXISTE") {
+      mostrarGracias(data.datos);
+    }
+  });
+
+  // ========== 2. ENVIAR CONFIRMACIÓN ==========
+  boton.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    if (confirmacion.value === "") {
+    alert("Selecciona si vas a asistir.");
+    confirmacion.focus();
+    return;
+  }
+
+  if (nombre.value.trim() === "") {
+    alert("Por favor escribe tu nombre.");
+    nombre.focus();
+    return;
+  }
+    
+    const payload = {
+      con: confirmacion.value,
+      nom: nombre.value,
+      aco: acompanantes.value,
+      aco2: acompanantes2.value,
+      usuario: usuario,
+      idCuenta: idCuenta
+    };
+
+    console.log("USUARIO QUE ENVÍO:", usuario);
+console.log(JSON.stringify(payload));
+
+
+    fetch("/enviarD", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.respuesta === "DATOS BIEN") {
+        mostrarGracias(payload);
+      }
+    });
+  });
+
+  // ========== 3. FUNCIÓN: MOSTRAR "GRACIAS" ==========
+  function mostrarGracias(d) {
+    form.style.display = "none";
+    titulo.textContent = "GRACIAS POR CONFIRMAR";
+    titulo.style.fontSize = "4.5rem";
+
+    const cont = document.createElement("div");
+    cont.innerHTML = `
+
+      <button id="modificar">Modificar Respuesta</button>
+    `;
+    main.appendChild(cont);
+
+    // Botón: Modificar
+    document.getElementById("modificar").onclick = () => {
+      form.style.display = "block";
+      titulo.textContent = "MODIFICAR CONFIRMACIÓN";
+      titulo.style.fontSize = "2rem";
+
+      confirmacion.value = d.asistencia || d.con;
+      nombre.value = d.nombre || d.nom;
+      acompanantes.value = d.acompanantes || d.aco;
+
+      cont.remove();
+    };
+
+  
+  }
+
+});
+</script>
+
+</html>

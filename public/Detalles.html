@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalles</title>
+    <link rel="stylesheet" href="Estilos/styleDetalles.css" />
+    <link rel="icon" href="logo.png" />
+  </head>
+  <body>
+    <nav class="Navegacion">
+      <ul class="lista__Navegacion">
+        <li class="Elementos__Navegacion">
+            <img src="Imagenes/logo.png" alt="logo" class="Elemento1__Navegacion" />
+        </li>
+        <li class="Elemento2__Navegacion">
+            <a href="inicio.html">INICIO</a>
+        </li>
+        <li class="Elemento3__Navegacion">
+            <a href="Detalles.html">DETALLES</a>
+        </li>
+        <li class="Elemento4__Navegacion">
+            <a href="Confirmacion.html">CONFIRMACIÓN</a>
+        </li>
+        <li class="Elemento5__Navegacion">
+            <a href="login.html">LOGOUT</a>
+        </li>
+    </ul>
+    </nav>
+    <main class="contenido">
+        <section>
+            <img src="Imagenes/casino1.png" alt="casino1" class="imagen1" />
+            <p class="faltan">FALTAN</p>
+            <p class="tiempo">XX : XX : XX : XX</p>
+            <p class="fecha">
+                El dia sábado 22 de Diciembre del 2025 a las 20:00 horas
+            </p>
+        </section>
+    <section>
+        <img src="Imagenes/casino2.png" alt="casino2" class="imagen2" />
+        <p class="ubicacion">UBICACIÓN</p>
+        <div class="mapa">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.1896311999594!2d-103.27314722567176!3d20.661862700280928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428b3f9be5bbf19%3A0x29bf7071caf358f5!2sDiamond%20Eventos!5e0!3m2!1ses-419!2smx!4v1757809075008!5m2!1ses-419!2smx"
+            width="600"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        </div>
+        <p class="direccion">
+        Diamond Eventos, Av. Malecón 103, Tetlán, 44820 Guadalajara, Jal.
+        </p>
+    </section>
+    <section class="seccion3">
+        <img src="Imagenes/casino3.png" alt="casino3" class="imagen3" />
+        <p class="codigo">CÓDIGO DE VESTIMENTA</p>
+        <p class="hombres">HOMBRES</p>
+        <img src="Imagenes/traje.webp" alt="vestimenta Hombres" class="vhombres" />
+        <p class="mujeres">MUJERES</p>
+        <img src="Imagenes/vestido.png" alt="vestimenta Mujeres" class="vmujeres" />
+
+        <div class="palo"></div>
+    </section>
+    <section>
+        <img src="Imagenes/casino4.png" alt="casino4" class="imagen4" />
+        <p class="itinerario">ITINERARIO</p>
+
+        <ul class="lista-itinerario">
+        <li>🕗 20:00 — Recepción</li>
+        <li>🍽️ 20:30 — Cena</li>
+        <li>🥂 21:15 — Brindis</li>
+        <li>💃🕺 21:30 — Baile</li>
+        <li>🎂 22:30 — Pastel</li>
+        </ul>
+    </section>
+    </main>
+    <footer>Néstor Glez. © 2025</footer>
+    <script>
+    function iniciarContador() {
+        const fechaFinal = new Date("December 22, 2025 20:00:00").getTime();
+        const elementoTiempo = document.querySelector(".tiempo");
+
+        function actualizarContador() {
+          const ahora = new Date().getTime();
+          const distancia = fechaFinal - ahora;
+
+          if (distancia < 0) {
+            clearInterval(intervalo);
+            elementoTiempo.innerHTML = "¡LA FIESTA HA COMENZADO!";
+            return;
+          }
+
+          const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+          const horas = Math.floor(
+            (distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const minutos = Math.floor(
+            (distancia % (1000 * 60 * 60)) / (1000 * 60)
+          );
+          const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+          const formatoDobleDigito = (num) => (num < 10 ? "0" + num : num);
+
+          elementoTiempo.innerHTML =
+            formatoDobleDigito(dias) +
+            " : " +
+            formatoDobleDigito(horas) +
+            " : " +
+            formatoDobleDigito(minutos) +
+            " : " +
+            formatoDobleDigito(segundos);
+        }
+
+        actualizarContador();
+        const intervalo = setInterval(actualizarContador, 1000);
+      }
+
+      iniciarContador();
+    </script>
+  </body>
+</html>

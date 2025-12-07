@@ -1,0 +1,198 @@
+    body{
+        margin: 0;
+        background-color: #111;
+        max-width: 100% !important;
+        height: 1090px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .Navegacion{
+    background-color: #222;
+    margin-top: 0;
+    min-width: 100%;
+    min-height: 40px;
+    height: 50px;
+    padding: 10px;
+    position: fixed;
+    z-index: 10000;
+}
+
+.lista__Navegacion{
+    margin: 0;
+    display: flex;
+    flex-direction: row; 
+    list-style: none;
+    padding: 0px;
+    align-items: center;
+    position: relative;
+    font-family: sans-serif;
+}
+
+.Elemento1__Navegacion{
+    height: 50px;
+    max-height: 500px;
+    margin-left: 40px;
+}
+
+.Elemento2__Navegacion{
+    position: absolute;
+    color: white;
+    width: 10%;
+    height: 100%;
+    right: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Elemento3__Navegacion{
+    position: absolute;
+    color: white;
+    width: 10%;
+    height: 100%;
+    right: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Elemento4__Navegacion{
+    left: 61%;
+    position: absolute;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+    .contenido{
+        margin-top: 50px;
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+    }
+
+    .Marco{
+        margin: 20px;
+        max-height: 70vh;
+        min-height: 400px;
+        object-fit: contain;
+    }
+
+    /* Título principal con efecto oro */
+h1{
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 0;
+    background: linear-gradient(
+        90deg,
+        #b8860b,
+        #ffd700,
+        #ffffff,
+        #ffd700,
+        #daa520
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShine 4s linear infinite, fadeInDown 1s ease-out forwards;
+    opacity: 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+/* Subtítulo */
+h2{
+    color: #ddd;
+    text-align: center;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+/* Animación de brillo para el degradado */
+@keyframes goldShine {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Animaciones de entrada */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+    .formulario{
+        display: flex;
+        margin-top: 40px;
+        justify-content: center;
+    }
+
+    footer{
+        margin-top: 100px;
+        color: white;
+        background-color: black;
+        width: 100%;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        bottom: 0;
+        position: absolute;
+    }
+
+    .formulario button{
+    font-size: 2rem;
+    width: 50vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    border-radius: 100px;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    background: linear-gradient(
+        90deg,
+        #b8860b,      
+        #ffffff,
+        #ffd700,  
+        #ffd700,
+        #b8860f     
+    );
+    background-size: 200% 100%;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    animation: growButton 1.2s ease-out forwards;
+    white-space: nowrap;
+}
+
+.formulario button:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes growButton {
+    0% {
+        width: 0;
+        opacity: 0;
+    }   
+
+    100% {
+        width: 50vw; /* vuelve al tamaño normal */
+        opacity: 1;
+    }
+}
+

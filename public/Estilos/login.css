@@ -1,0 +1,165 @@
+/* Paleta monocromática: negros, grises y blancos */
+:root{
+  --bg-1: #0b0b0b;
+  --bg-2: #181818;
+  --card-bg: #111;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --muted: #b0b0b0;
+  --accent: #ffffff;
+  --input-bg: #1c1c1c;
+  --focus: 0 0 0 4px rgba(255,255,255,0.08);
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(0,0,0,0.6);
+  font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+/* Reset */
+*{ box-sizing:border-box; margin:0; padding:0 }
+html,body{ height:100% }
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(circle at 10% 10%, #202020 0%, #0b0b0b 70%);
+  color:var(--text);
+  padding:2rem;
+}
+
+/* Contenedor principal */
+.page{
+  width:100%;
+  max-width:420px;
+}
+
+/* Tarjeta del formulario */
+.login-card{
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding:1.5rem;
+  box-shadow: var(--shadow);
+  border:1px solid var(--border);
+}
+
+/* Fieldset y legend */
+fieldset{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.2rem;
+}
+
+legend{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  color:var(--accent);
+  font-weight:600;
+  font-size:1.05rem;
+}
+
+.legend-icon{
+  width:8px;
+  height:8px;
+  background:var(--accent);
+  border-radius:50%;
+  display:inline-block;
+}
+
+/* Campos */
+.field{
+  display:block;
+  margin-top:1rem;
+}
+
+.label-text{
+  display:block;
+  margin-bottom:.35rem;
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+/* Input con wrapper */
+.input-wrap{
+  display:flex;
+  align-items:center;
+  background:var(--input-bg);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:.6rem .7rem;
+  transition: all .18s ease;
+}
+
+.input-wrap:focus-within{
+  border-color:#fff;
+  box-shadow: var(--focus);
+  transform: translateY(-1px);
+}
+
+/* Input icono (vacío, pero reservado con span) */
+.input-icon{
+  width:28px;
+  height:28px;
+  border-radius:6px;
+  background:transparent;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="password"]{
+  background:transparent;
+  border:0;
+  outline:0;
+  color:var(--text);
+  font-size:1rem;
+  width:100%;
+}
+
+/* Hints */
+.field-hint{
+  display:block;
+  margin-top:.3rem;
+  color:var(--muted);
+  font-size:0.85rem;
+}
+
+/* Botón */
+.btn{
+  width:100%;
+  margin-top:1.5rem;
+  padding:.9rem;
+  border-radius:10px;
+  border:0;
+  background:var(--accent);
+  color:#000;
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  transition: all .15s ease;
+}
+.btn:hover{
+  background:#e0e0e0;
+}
+.btn:active{
+  transform:translateY(1px);
+}
+
+/* Texto de registro */
+.signup{
+  text-align:center;
+  margin-top:1rem;
+  color:var(--muted);
+  font-size:0.92rem;
+}
+
+.link{
+  color:var(--accent);
+  text-decoration:none;
+}
+.link:hover{
+  text-decoration:underline;
+}
+
+/* Responsive */
+@media (max-width:420px){
+  .login-card{ padding:1rem }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <link rel="stylesheet" href="Estilos/login.css">
+
+</head>
+<body>
+  <main class="page">
+    <form class="login-card" autocomplete="off" aria-labelledby="login-title" novalidate>
+      <fieldset>
+        <legend id="login-title">
+          <span class="legend-icon"></span>
+          <span class="legend-text" id="tituloo">Iniciar sesión</span>
+        </legend>
+
+        <label class="field">
+          <span class="label-text" id="usuarioI">Usuario</span>
+          <span class="input-wrap">
+            <input
+              type="text"
+              name="username"
+              id="username"
+              minlength="1"
+              placeholder="Tu usuario"
+              required
+              autocomplete="username"
+              aria-describedby="user-help"
+            />
+          </span>
+          <span id="user-help" class="field-hint">Ingresa tu nombre de usuario</span>
+        </label>
+
+        <label class="field">
+          <span class="label-text" id="passwordId">Contraseña</span>
+          <span class="input-wrap">
+            <input
+              type="password"
+              name="password"
+              minlength="8"
+              id="password"
+              placeholder="********"
+              required
+              autocomplete="current-password"
+              aria-describedby="pwd-help"
+            />
+          </span>
+          <span id="pwd-help" class="field-hint">Mínimo 8 caracteres</span>
+        </label>
+
+        <button id="enviarTitulo" class="btn">ENTRAR</button>
+        <p class="signup">
+          ¿No tienes cuenta? <a class="link" id="registro">Regístrate</a>
+        </p>
+      </fieldset>
+    </form>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const titulo = document.getElementById("tituloo");
+  const user = document.getElementById("username");
+  const password = document.getElementById("password");
+  const boton = document.getElementById("enviarTitulo");
+
+  const registroBtn = document.getElementById("registro");
+  const usuarioLabel = document.getElementById("usuarioI");
+  const passwordLabel = document.getElementById("passwordId");
+
+  let modo = "login";
+
+  // ---------------- VALIDACIONES ----------------
+  function validarCampos() {
+    if (user.value.trim().length === 0) {
+      mostrarError("El usuario no puede estar vacío");
+      return false;
+    }
+
+    if (password.value.trim().length < 8) {
+      mostrarError("La contraseña debe tener mínimo 8 caracteres");
+      return false;
+    }
+
+    limpiarError();
+    return true;
+  }
+
+  function mostrarError(msg) {
+    titulo.textContent = msg;
+    titulo.style.color = "red";
+  }
+  
+  function limpiarError() {
+    titulo.textContent = "";
+    titulo.style.color = "";
+  }
+
+
+  // ---------------- ACCIONES DE BOTÓN ----------------
+  boton.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    // Validación:
+    if (!validarCampos()) return;
+
+    if (modo === "login") {
+      // ---- LOGIN ----
+      fetch('/validar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: user.value, contra: password.value })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.respuesta === "OK") {
+          localStorage.setItem("idCuenta", data.idCuenta);
+          localStorage.setItem("usuario", data.user);
+          window.location.href = "inicio.html";
+        } else {
+          mostrarError("Credenciales inválidas");
+        }
+      })
+      .catch(console.error);
+
+    } else {
+      // ---- REGISTRO ----
+      fetch("/registro", {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usern: user.value, contras: password.value })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.respuesta === "MAL") {
+          mostrarError("Usuario ya existente");
+        } else {
+          // Éxito -> volver al login
+          titulo.textContent = "Usuario creado";
+          titulo.style.color = "green";
+
+          usuarioLabel.textContent = "Usuario";
+          passwordLabel.textContent = "Contraseña";
+          boton.textContent = "ENTRAR";
+          document.querySelector(".signup").style.display = "block";
+
+          modo = "login";
+        }
+      })
+      .catch(console.error);
+    }
+  });
+
+
+  // ---------------- CAMBIO A REGISTRO ----------------
+  registroBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    limpiarError();
+
+    titulo.textContent = "Registro de usuario";
+    titulo.style.color = "";
+
+    usuarioLabel.textContent = "Nuevo usuario";
+    passwordLabel.textContent = "Nueva contraseña";
+
+    boton.textContent = "Registrar";
+    document.querySelector(".signup").style.display = "none";
+
+    modo = "register";
+  });
+
+});
+</script>
+
+
+</body>
+</html>
